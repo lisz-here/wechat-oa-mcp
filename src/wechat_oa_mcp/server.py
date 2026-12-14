@@ -37,11 +37,13 @@ BASE_URL = "https://api.weixin.qq.com"
 
 
 def _load_env_files() -> None:
-    """加载 .env：优先当前工作目录，其次项目根目录（源码布局）。"""
-    candidates = [
-        Path.cwd() / ".env",
-        Path(__file__).resolve().parents[2] / ".env",
-    ]
+    """加载 .env：优先 exe 所在目录（打包运行），其次当前工作目录，
+    最后项目根目录（源码布局）。"""
+    candidates = [Path.cwd() / ".env"]
+    if getattr(sys, "frozen", False):  # PyInstaller 打包的 exe
+        candidates.insert(0, Path(sys.executable).resolve().parent / ".env")
+    else:
+        candidates.append(Path(__file__).resolve().parents[2] / ".env")
     for path in candidates:
         if path.is_file():
             load_dotenv(path)
@@ -556,8 +558,8 @@ def WeChat_upload_content_image(image_url: str) -> Dict[str, Any]:
 
 
 def run(
-    transport: str = "sse",
-    host: str = "0.0.0.0",
+    transport: str = "streamable-http",
+    host: str = "127.0.0.1",
     port: Optional[int] = None,
     debug: bool = False,
 ):
@@ -570,7 +572,8 @@ def run(
             print("警告: 未检测到 WECHAT_APPID / WECHAT_APPSECRET，"
                   "请在 .env 或环境变量中配置")
         if transport != "stdio" and not os.environ.get("WECHAT_MCP_AUTH_TOKEN", "").strip():
-            print("警告: HTTP 传输未配置 WECHAT_MCP_AUTH_TOKEN，任何人都能调用工具！")
+            print("警告: HTTP 传输未配置 WECHAT_MCP_AUTH_TOKEN，"
+                  "任何能访问该端口的程序都可调用工具，仅建议本机或可信网络使用！")
 
     run_kwargs = {"transport": transport}
     if transport != "stdio":
@@ -591,14 +594,24 @@ def run(
 
 def main():
     parser = argparse.ArgumentParser(description="WeChat OA MCP 服务器（本地直连版）")
-    parser.add_argument("--host", type=str, default="0.0.0.0", help="监听地址（HTTP 传输）")
-    parser.add_argument("--port", type=int, help="指定服务器端口")
+    parser.add_argument(
+        "--host",
+        type=str,
+        default=os.environ.get("WECHAT_MCP_HOST", "127.0.0.1"),
+        help="监听地址（HTTP 传输，默认 127.0.0.1；可用环境变量 WECHAT_MCP_HOST 覆盖）",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=int(os.environ.get("WECHAT_MCP_PORT", "3000")),
+        help="监听端口（默认 3000；可用环境变量 WECHAT_MCP_PORT 覆盖）",
+    )
     parser.add_argument(
         "--transport",
         type=str,
         choices=["sse", "stdio", "streamable-http"],
-        default="sse",
-        help="指定通信协议",
+        default="streamable-http",
+        help="指定通信协议（默认 streamable-http）",
     )
     parser.add_argument("--debug", action="store_true", help="启用调试模式")
     args = parser.parse_args()

@@ -42,13 +42,23 @@ cp .env.example .env   # 填好凭据
 docker compose up -d --build
 ```
 
+### Windows 单文件 exe
+
+在 Windows 上运行 `build_exe.bat`（需要 Python 3.10+），产物在 `dist\wechat-oa-mcp.exe`。
+无需安装 Python：把 `.env.example` 复制为 **exe 同目录**的 `.env` 并填入凭据，
+双击 exe 即在 `http://127.0.0.1:3000/mcp` 提供服务。
+
+也可以不自己动手：推送 `v*` 标签到 GitHub 后，
+CI（[.github/workflows/release.yml](.github/workflows/release.yml)）会在 Windows runner
+上自动构建并把 exe 挂到 Release 附件。
+
 ## 配置
 
 | 变量 | 必填 | 说明 |
 | --- | --- | --- |
 | `WECHAT_APPID` | ✅ | 公众号 AppID（后台「设置与开发 → 基本配置」） |
 | `WECHAT_APPSECRET` | ✅ | 公众号 AppSecret |
-| `WECHAT_MCP_AUTH_TOKEN` | HTTP 传输必填 | 端点访问令牌，客户端以 `Authorization: Bearer <token>` 传入；生成：`python3 -c "import secrets; print(secrets.token_urlsafe(32))"` |
+| `WECHAT_MCP_AUTH_TOKEN` | 建议配置 | 端点访问令牌，客户端以 `Authorization: Bearer <token>` 传入；生成：`python3 -c "import secrets; print(secrets.token_urlsafe(32))"`。仅本机 localhost 使用时可留空（无鉴权） |
 
 另外需在公众号后台「设置与开发 → 开发接口管理 → **IP 白名单**」中加入服务器的公网出口 IP。
 
