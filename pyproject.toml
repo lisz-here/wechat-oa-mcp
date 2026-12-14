@@ -24,7 +24,7 @@ dev = ["pytest>=8.0"]
 wechat-oa-mcp = "wechat_oa_mcp.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/your-name/wechat-oa-mcp"
+Homepage = "https://github.com/lisz-here/wechat-oa-mcp"
 
 [tool.setuptools.packages.find]
 where = ["src"]

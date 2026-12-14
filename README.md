@@ -19,7 +19,7 @@ AppID、AppSecret、access_token 全程留在服务端。
 ### 源码运行
 
 ```bash
-git clone https://github.com/your-name/wechat-oa-mcp.git
+git clone https://github.com/lisz-here/wechat-oa-mcp.git
 cd wechat-oa-mcp
 python3 -m venv venv && source venv/bin/activate
 pip install -e .
@@ -31,7 +31,7 @@ cp .env.example .env   # 填入 WECHAT_APPID / WECHAT_APPSECRET / WECHAT_MCP_AUT
 ### pip 安装
 
 ```bash
-pip install git+https://github.com/your-name/wechat-oa-mcp.git
+pip install git+https://github.com/lisz-here/wechat-oa-mcp.git
 wechat-oa-mcp --transport streamable-http --port 3000
 ```
 
