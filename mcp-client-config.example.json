@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "wechat-oa": {
+      "type": "http",
+      "url": "http://127.0.0.1:3000/mcp",
+      "headers": {
+        "Authorization": "Bearer 把.env里WECHAT_MCP_AUTH_TOKEN的值粘到这里"
+      }
+    }
+  }
+}

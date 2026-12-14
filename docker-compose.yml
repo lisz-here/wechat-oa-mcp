@@ -1,0 +1,9 @@
+services:
+  wechat-oa-mcp:
+    build: .
+    container_name: wechat-oa-mcp
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    restart: unless-stopped

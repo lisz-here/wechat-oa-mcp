@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-oa-mcp"
+version = "0.1.0"
+description = "微信公众号 MCP 服务器：本地直连微信官方 API，无第三方中转"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["mcp", "wechat", "weixin", "official-account", "llm"]
+dependencies = [
+    "requests>=2.28",
+    "python-dotenv>=1.0",
+    "fastmcp>=4.2,<5",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+wechat-oa-mcp = "wechat_oa_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-name/wechat-oa-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
